@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bookmark</title>
+    <link rel="stylesheet" href="bootstrap.min.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Arvo:ital,wght@0,400;0,700;1,400;1,700&family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=PT+Sans+Caption:wght@400;700&family=Pacifico&family=Righteous&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <div class="content w-75 m-auto mt-2">
+      <header class="header">
+        <h1 class="pacifico-regular headerContent mt-5 mb-5">Bookmarker</h1>
+      </header>
+      <section class="inputField mt-4">
+        <h2 class="righteous-regular">
+          <i class="fa-solid fa-bookmark" style="color: #3fa55b"></i
+          ><span>Bookmark your favorite sites</span>
+          <i class="fa-solid fa-bookmark" style="color: #b0ab4a"></i>
+        </h2>
+        <div class="form w-100">
+          <form class="d-flex justify-content-center flex-wrap fl">
+            <div class="mb-3 w-100 mt-3">
+              <label for="SiteName" class="form-label pt-sans-caption-bold"
+                ><i class="fa-solid fa-book-bookmark"></i>Site Name</label
+              >
+              <input
+                type="text"
+                class="form-control w-100"
+                id="SiteName"
+                aria-describedby="emailHelp"
+                placeholder="Bookmark Name"
+                oninput="isValid(nameRegix,this)"
+              />
+            </div>
+            <div class="mb-4 w-100 mt-3">
+              <label for="SiteUrl" class="form-label pt-sans-caption-bold"
+                ><i class="fa-solid fa-link"></i>Site URL</label
+              >
+              <input
+                type="url"
+                class="form-control w-100"
+                id="SiteUrl"
+                placeholder="Website URL"
+                oninput="isValid(urlRegix,this)"
+              />
+            </div>
+
+            <button
+              type="button"
+              onclick="Submit()"
+              class="btn btn-danger mb-4 pt-2 pb-2 ps-5 pe-5"
+            >
+              Submit
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <div class="tableOfSites mt-3">
+        <table class="table table-striped table-hover" id="list">
+          <thead class="table-light table">
+            <tr>
+              <th class="text-center">Index</th>
+              <th class="text-center">Website Name</th>
+              <th class="text-center">Visit</th>
+              <th class="text-center">Delete</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div
+      class="background position-fixed top-0 bottom-0 start-0 end-0 d-none align-items-center justify-content-center " 
+       id="toast"
+    >
+      <div
+        class="toast d-block "
+        id="innertoast"
+       
+       
+      >
+        <div class="toast-header d-flex justify-content-between">
+          <div class="decorations">
+            <i class="fa-solid fa-circle" style="color: #ff3d3d"></i>
+            <i class="fa-solid fa-circle" style="color: #ffd43b"></i>
+            <i class="fa-solid fa-circle" style="color: #3dff40"></i>
+          </div>
+
+          <button
+            type="button"
+            class="btn-close"
+            onclick="closePopMassage()"
+          ></button>
+        </div>
+
+        <div class="toast-body fw-bold pacifico-regularFs-1">
+          Site Name or Url is not valid, Please follow the rules below :
+        </div>
+
+        <div class="toast-body fw-bold pacifico-regularFs-1">
+          <i class="fa-regular fa-circle-right p-0 text-danger"></i>
+          <span>Site name must contain at least 3 characters</span>
+          <br />
+          <i class="fa-regular fa-circle-right p-0 text-danger"></i>
+          <span>Site URL must be a valid one</span>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
